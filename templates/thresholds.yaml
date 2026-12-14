@@ -10,4 +10,6 @@ no_support_frames: 3    # lý do:
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+support_drop_fraction: 0.20  # lý do: trên 01–04, ba lần giảm 22–28% ở seq02, các lần còn lại dưới 18%
+max_acceleration_mps2: 35.0  # lý do: trên 01–04, phần lớn gia tốc dưới 26 m/s², bốn đỉnh ở seq03 trên 830 m/s²
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, lidar_support_drop, abrupt_acceleration]
