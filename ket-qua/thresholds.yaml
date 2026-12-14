@@ -1,7 +1,9 @@
-# P1 - Nguyen Thanh Quang - 2A202603083. De xuat tu practice 01-04, CHUA KHOA.
-# Nguon: local/health/track_health_01..04.csv (41 track), local/P1_threshold_statistics.csv,
-# local/P1_threshold_sensitivity.csv (45 gia tri, 180 truong hop sequence).
-# P2 can xuat 4 health chinh thuc truoc checkpoint thresholds; chua co xac nhan bang mat.
+# P1 — Nguyễn Thanh Quang — 2A202603083. Nhóm chọn nhánh B; CHƯA KHÓA lock-d27.
+# P2 đã push bốn ket-qua/track_health_01..04.csv tại 23ea45a.
+# Đối chiếu chính thức/nháp: giống nhau cả 41 track, 808 cuboid-frame, practice 01–04.
+# Nguồn phụ: local/P1_threshold_statistics.csv, P1_threshold_sensitivity.csv
+# (45 giá trị × 4 sequence), P1_support_drop_measurements.csv, P1_acceleration_measurements.csv.
+# Tám rule đã được đăng ký; số liệu không thay thế xác nhận trực quan của người dùng.
 calib_deg: 0.5          # lý do: tiêu chí lô cố định; fx=1000 px trong cả 12 camera-sequence, tương đương 8.727 px; không tối ưu giá trị này.
 calib_min_frames: 3     # lý do: 240 camera-frame có 1 đoạn vượt 0.5 độ dài 12 frame (seq01 cam03 8-19); N=1..8 giữ 8 cờ, N=13 còn 6 cờ; giữ 3 để lọc xung ngắn mà không mất đoạn này.
 size_cv: 0.05           # lý do: 41 track có health size_cv P95=0.0208, max=0.1111; rule dùng lệch so với median 3 frame đầu >2*0.05=10%, tách max 4.352% ngoài track3 seq01 khỏi 25.000% của track đó; 0.03..0.10 giữ vị trí 8 cờ.
@@ -13,4 +15,14 @@ moving_speed_ms: 1.0    # lý do: 25/41 track có median speed <=0.75 m/s, 16/41
 min_points: 10         # lý do: 8/808 cuboid-frame có 0 điểm; 800/808 còn lại có ít nhất 336 điểm sau bỏ sàn; giữ 10 để tách hai cụm, không khẳng định ghost bằng số điểm đơn thuần.
 match_gate_px: 120     # lý do: 1913 cặp được giữ có max residual=118.509 px; đây là cổng ghép nearest detection, làm mất các trường hợp >120 px; không tăng cổng khi chưa kiểm liên kết 2D-3D.
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]} # lý do: 40/41 track có l_mean 4.21..4.90 m, 1/41 dài 9.50 m; giữ miền vật lý theo lớp Car, chờ xác nhận trực quan.
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+support_drop_fraction: 0.20 # lý do: 3 lần giảm vượt 20% tại seq02 track7 frame18/19 (28.395%/23.629%) và track9 frame19 (21.962%); ngoài seq02 max 17.053%; giữ tham số P2, chưa kết luận occlusion hay lỗi cảm biến.
+max_acceleration_mps2: 35.0 # lý do: 726 bộ ba frame có 722 gia tốc <=25.798 m/s² và 4 đỉnh 837.856..849.754 m/s² tại seq03 track4/6 frame11/12; giữ 35 của P2, cần phân biệt ID swap/nhãn nhảy với tăng tốc thật.
+rules_on:
+  - calib_step
+  - moving_only
+  - size_plausible
+  - size_drift
+  - implied_speed
+  - no_support
+  - lidar_support_drop
+  - abrupt_acceleration
