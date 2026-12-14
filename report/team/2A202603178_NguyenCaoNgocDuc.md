@@ -1,0 +1,33 @@
+# Báo cáo cá nhân — Nguyễn Cao Ngọc Đức
+
+## 1. Thông tin thành viên
+
+- Họ tên Nguyễn Cao Ngọc Đức, MSSV `2A202603178`, lớp L2.
+- Email `26ai.ducncn@vinuni.edu.vn`.
+- Vai trò P2, phụ trách chạy bộ kiểm tra Nhánh B và soi `sequence_02` trên CVAT.
+
+## 2. Phần việc phụ trách và đóng góp cụ thể
+
+Mình chuẩn bị job CVAT cho `sequence_02` và đối chiếu qua API với dữ liệu nguồn. Job có 20 frame, 10 track, 200 cuboid và đủ calibration của ba camera trên cả 20 frame. Bốn bảng sức khỏe của `sequence_01–04` có tổng cộng 41 track.
+
+| Luật | Ngưỡng và căn cứ trên dữ liệu thực hành |
+| --- | --- |
+| `lidar_support_drop` | Giảm ít nhất 20% số điểm LiDAR trong cuboid so với trung vị ba frame liền trước. Ba lần giảm vượt ngưỡng đều thuộc `sequence_02`, khoảng 22–28%. Mức giảm lớn nhất ngoài `sequence_02` là 17,1%. |
+| `abrupt_acceleration` | Gia tốc ngang vượt 35 m/s² qua ba frame liên tiếp. Trong 726 bộ ba frame, 722 kết quả không quá 25,8 m/s². Bốn đỉnh trên 837 m/s² đều thuộc track 4 và 6 của `sequence_03`, frame 11–12. |
+
+- **Cờ cần xác minh trên CVAT.** Ở `sequence_02`, track 7 có cờ tại frame 18–19, với mức giảm lớn nhất từ mốc 486 xuống 348 điểm. Track 9 có cờ ở frame 19, từ mốc 469 xuống 366 điểm. Cả hai đang chờ đối chiếu cụm điểm với cuboid và ảnh camera để phân biệt che khuất với lỗi nhãn.
+- **Điều chỉnh cách khoanh vùng.** `sequence_02` có 0 cờ từ sáu luật nền. Khi bổ sung phép đo mức giảm LiDAR tương đối, hai track trở thành ứng viên cần soi dù số điểm trong hộp vẫn vượt xa ngưỡng thiếu điểm tuyệt đối.
+- **Phân biệt calibration và đồng bộ.** So xe đỗ và xe chạy trên cùng camera. Nếu cả hai nhóm cùng lệch sau cùng một mốc, kiểm calibration trước. Nếu xe đỗ khớp còn độ lệch tăng theo tốc độ của xe chạy, kiểm đồng bộ thời gian trước.
+
+## 3. Bằng chứng
+
+- [Bốn bảng `track_health_01–04.csv`](../../ket-qua/) và [mã hai luật Nhánh B](../../scripts/fusion_checks_l2.py) đã được bàn giao ở commit `23ea45a`.
+- [Cấu hình tám luật](../../ket-qua/thresholds.yaml) và bốn CSV cờ từ commit `4a49a42`. Chạy lại trên cấu hình P1 xác nhận cho kết quả khớp từng byte với các CSV đã push, lần lượt có 2, 2, 6 và 2 cờ. `checked` và `correct` còn trống, chờ kết quả soi.
+- AI hỗ trợ mã và số liệu. Mình kiểm tra bằng ca mô phỏng có đáp án cho hai luật, đối chiếu đầu ra luật cũ với bản gốc, rồi chạy CLI trên bốn sequence thực hành.
+- Mốc T3 còn chờ nhật ký soi và báo cáo kiểm tra. Holdout `sequence_05` chờ tag `lock-d27` trên GitHub.
+
+## 4. Exit ticket
+
+1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?** Nghi lệch đồng bộ thời gian camera–LiDAR. Dùng mã `SNS` nếu nguyên nhân nằm ở đồng bộ cảm biến, hoặc `PRC` nếu truy được lỗi ghép timestamp trong xử lý. Kiểm thêm xem độ lệch có tăng theo tốc độ trên cùng camera hay không.
+2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?** Tag cố định cả bộ luật lẫn ngưỡng trước khi có kết quả kiểm tra độc lập. Chạy một lần bằng cấu hình đó để giữ giá trị đánh giá của holdout.
+3. **Cờ `implied_speed` báo 80 m/s ở xe con. Hai nguyên nhân có thể là gì và mở ảnh thế nào để phân biệt?** ID có thể nhảy sang xe khác, hoặc tâm cuboid của cùng xe bị đặt lệch. Chọn frame đầu tiên sau bước nhảy, đối chiếu ảnh camera và cụm LiDAR với vị trí dự kiến theo frame trước. Nếu hộp bao một xe khác thì nghi đổi ID. Nếu hộp vẫn ở cùng xe nhưng lệch khỏi cụm điểm thì nghi lỗi vị trí cuboid.
