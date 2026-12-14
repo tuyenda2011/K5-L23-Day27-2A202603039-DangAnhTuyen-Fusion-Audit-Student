@@ -23,14 +23,16 @@ Mình chuẩn bị job CVAT cho `sequence_02` và đối chiếu qua API với d
   | 7 | 19 | 362 / 474 | 23,6% | 3,13 / 3,29 / 2,35 |
   | 9 | 19 | 366 / 469 | 22,0% | 1,63 / 0,88 / 1,21 |
 
-  Kích thước và yaw của hai cuboid giữ ổn định. Tốc độ từng bước ở các frame có cờ là 13,10–13,12 m/s cho track 7 và 11,25 m/s cho track 9. Phần đo xác nhận cả ba lần giảm vượt 20%, tương ứng hai cờ. Các residual dựa trên detection gần nhất. Cần đối chiếu hình chiếu, cụm điểm và khả năng che khuất trên CVAT trước khi kết luận nguyên nhân hoặc điền `checked`/`correct`. Ưu tiên frame 19 trên cam01 cho cả hai track, sau đó frame 18 cho track 7.
+  Kích thước và yaw của hai cuboid giữ ổn định. Tốc độ từng bước ở các frame có cờ là 13,10–13,12 m/s cho track 7 và 11,25 m/s cho track 9. Phần đo xác nhận cả ba lần giảm vượt 20%, tương ứng hai cờ. Các residual dựa trên detection gần nhất.
+
+  **Kết quả soi P2 ở frame 18.** Khi kiểm trên CVAT, mình thấy cuboid của track 7 và track 9 bị lệch, không còn ôm sát vật thể. Với track 7, frame 18 nằm trong khoảng có cờ và giảm 28,4%, nên mình đánh dấu `checked=yes, correct=yes`. Với track 9, frame 18 giảm 17,1% và dùng làm đối chứng. Cờ của track 9 ở frame 19 còn chờ soi đúng frame để kết luận.
 - **Điều chỉnh cách khoanh vùng.** `sequence_02` có 0 cờ từ sáu luật nền. Khi bổ sung phép đo mức giảm LiDAR tương đối, hai track trở thành ứng viên cần soi dù số điểm trong hộp vẫn vượt xa ngưỡng thiếu điểm tuyệt đối.
 - **Phân biệt calibration và đồng bộ.** So xe đỗ và xe chạy trên cùng camera. Nếu cả hai nhóm cùng lệch sau cùng một mốc, kiểm calibration trước. Nếu xe đỗ khớp còn độ lệch tăng theo tốc độ của xe chạy, kiểm đồng bộ thời gian trước.
 
 ## 3. Bằng chứng
 
 - [Bốn bảng `track_health_01–04.csv`](../../ket-qua/) và [mã hai luật Nhánh B](../../scripts/fusion_checks_l2.py) đã được bàn giao ở commit `23ea45a`.
-- [Cấu hình tám luật](../../ket-qua/thresholds.yaml) và bốn CSV cờ từ commit `4a49a42`. Chạy lại trên cấu hình P1 xác nhận cho kết quả khớp từng byte với bản CSV trước khi điền kết quả soi, lần lượt có 2, 2, 6 và 2 cờ. Mình đã điền `yes/yes` cho hai cờ P5 xác nhận ở `sequence_04` theo [nhật ký P3](../../ket-qua/audit_log.csv), và hai cờ `sequence_01` theo [bàn giao xác nhận của P1](2A202603083_NguyenThanhQuang.md) tại commit `4964d00`. Tám cờ ở `sequence_02–03` đang chờ xác minh.
+- [Cấu hình tám luật](../../ket-qua/thresholds.yaml) và bốn CSV cờ từ commit `4a49a42`. Chạy lại trên cấu hình P1 xác nhận cho kết quả khớp từng byte với bản CSV trước khi điền kết quả soi, lần lượt có 2, 2, 6 và 2 cờ. Mình đã điền `yes/yes` cho hai cờ P5 ở `sequence_04` theo [nhật ký P3](../../ket-qua/audit_log.csv), hai cờ `sequence_01` theo [bàn giao của P1](2A202603083_NguyenThanhQuang.md) tại commit `4964d00` và cờ track 7 ở `sequence_02` theo quan sát của mình. Cờ track 9 và sáu cờ `sequence_03` đang chờ xác minh.
 - AI hỗ trợ mã và số liệu. Mình kiểm tra bằng ca mô phỏng có đáp án cho hai luật, đối chiếu đầu ra luật cũ với bản gốc, rồi chạy CLI trên bốn sequence thực hành.
 - [Báo cáo T3 của P3](../../ket-qua/check_report.md) hiện ghi chính thức 2/2 cờ ở `sequence_04`. P3 cần tích hợp bàn giao `sequence_01` và đối chiếu sáu lượt P1 báo đã dùng với nhật ký. Số lượt không suy từ hai dòng cờ đã xác nhận. Holdout `sequence_05` chờ hoàn tất hồ sơ T3 và tag `lock-d27` trên GitHub.
 
