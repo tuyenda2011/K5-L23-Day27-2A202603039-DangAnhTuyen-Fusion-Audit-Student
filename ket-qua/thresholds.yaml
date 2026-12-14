@@ -1,0 +1,16 @@
+# P1 - Nguyen Thanh Quang - 2A202603083. De xuat tu practice 01-04, CHUA KHOA.
+# Nguon: local/health/track_health_01..04.csv (41 track), local/P1_threshold_statistics.csv,
+# local/P1_threshold_sensitivity.csv (45 gia tri, 180 truong hop sequence).
+# P2 can xuat 4 health chinh thuc truoc checkpoint thresholds; chua co xac nhan bang mat.
+calib_deg: 0.5          # lý do: tiêu chí lô cố định; fx=1000 px trong cả 12 camera-sequence, tương đương 8.727 px; không tối ưu giá trị này.
+calib_min_frames: 3     # lý do: 240 camera-frame có 1 đoạn vượt 0.5 độ dài 12 frame (seq01 cam03 8-19); N=1..8 giữ 8 cờ, N=13 còn 6 cờ; giữ 3 để lọc xung ngắn mà không mất đoạn này.
+size_cv: 0.05           # lý do: 41 track có health size_cv P95=0.0208, max=0.1111; rule dùng lệch so với median 3 frame đầu >2*0.05=10%, tách max 4.352% ngoài track3 seq01 khỏi 25.000% của track đó; 0.03..0.10 giữ vị trí 8 cờ.
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg=0, 1/41 đạt 180; ngưỡng 60..179 giữ vị trí 8 cờ, 180 mất cờ yaw do so sánh >; giữ 120 có khoảng cách với hai cụm.
+v_max_car_ms: 50        # lý do: 767 bước có P99=13.623 m/s, 2 bước đạt 84.444 và 84.458 m/s; 20..70 giữ vị trí 8 cờ, 85 bỏ cả 2 cờ tốc độ; median speed của 41 track chỉ max 13.36 nên không dùng median để loại ID swap.
+no_support_frames: 3    # lý do: đo 808 cuboid-frame có 8 lần hỗ trợ=0 liên tiếp ở seq04 track90 frame4-11, 800 lần còn lại >=10 điểm; N=1..5 giữ 8 cờ, N=9 mất cờ hỗ trợ; 3 frame tương ứng 0.3 s phủ danh định ở nhịp 0.1 s.
+moving_px: 6.0          # lý do: 240 gap camera-frame có median=0.247 px, P95=4.470 px; seq03 cam05 frame0-9 có median gap=9.665 px trong 10 frame liên tục; 4/6/8 px đều có 8 cờ nhưng đổi khoảng frame, nên giữ 6 chờ xác nhận biên.
+moving_speed_ms: 1.0    # lý do: 25/41 track có median speed <=0.75 m/s, 16/41 từ 6.77 đến 13.36 m/s; 0.75..5 giữ vị trí cờ, 0.5 đổi biên; giữ 1 để phân nhóm ổn định, không coi là nhãn chuyển động chuẩn.
+min_points: 10         # lý do: 8/808 cuboid-frame có 0 điểm; 800/808 còn lại có ít nhất 336 điểm sau bỏ sàn; giữ 10 để tách hai cụm, không khẳng định ghost bằng số điểm đơn thuần.
+match_gate_px: 120     # lý do: 1913 cặp được giữ có max residual=118.509 px; đây là cổng ghép nearest detection, làm mất các trường hợp >120 px; không tăng cổng khi chưa kiểm liên kết 2D-3D.
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]} # lý do: 40/41 track có l_mean 4.21..4.90 m, 1/41 dài 9.50 m; giữ miền vật lý theo lớp Car, chờ xác nhận trực quan.
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
