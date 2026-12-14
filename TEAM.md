@@ -77,9 +77,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 4 (sequence_01, frame 0; tốc độ median đo từ nhãn 0,36 m/s). Người dùng xác nhận T1 ngày 14/12/2026.
+- Xe chạy track: 7 (sequence_01, frame 0; tốc độ median đo từ nhãn 13,05 m/s). Người dùng xác nhận T1 ngày 14/12/2026.
+- Nhân chứng đang bất đồng (nếu có): người dùng xác nhận "Cả ba nguồn khớp trên cả ba camera" (cam01/cam03/cam05, frame 0, ngày 14/12/2026); không ghi nhận bất đồng tại lượt T1 này. Job local: http://localhost:8080/tasks/40/jobs/44?frame=0. Đây là lượt làm quen, không tính quỹ 30 lượt; xác nhận frame 0 không thay thế việc kiểm các cờ ở frame sau.
 
 ## Cá nhân
 
