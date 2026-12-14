@@ -1,10 +1,10 @@
 # Báo cáo cá nhân — NguyenThanhQuang-2A202603083
 
-Trạng thái **PARTIAL**, cập nhật 14/12/2026 (GMT+7). T1/T2 đã hoàn thành, không làm lại. P3 đã cấp tổng 6 lượt cho P1 sequence_01; số đã dùng/còn lại chờ đối chiếu lịch sử mở ảnh và sửa track3. T3 còn thiếu finding bằng mắt và nhật ký P3. Người dùng đã xác nhận hiểu cả ba ý Exit ticket. Chưa có điểm coach.
+Trạng thái **PARTIAL**, cập nhật 14/12/2026 (GMT+7). T1/T2 đã hoàn thành, không làm lại. P3 đã cấp tổng 6 lượt cho P1 sequence_01; số đã dùng/còn lại chờ đối chiếu lịch sử mở ảnh và sửa track3. T3 P1 còn thiếu finding bằng mắt và đối chiếu quỹ; nhật ký P3 đã có hai lượt P5, chưa có lượt P1. Người dùng đã xác nhận hiểu cả ba ý Exit ticket. Chưa có điểm coach.
 
 ## 1. Thông tin thành viên
 
-Nguyễn Thanh Quang; MSSV2A202603083; 26ai.quangnt@vinuni.edu.vn; P1 — Trưởng guideline, CVAT sequence_01; nhóm DangAnhTuyen, lớpL23, nhánh bài B, Git ThanhQuang.
+Nguyễn Thanh Quang; MSSV2A202603083; 26ai.quangnt@vinuni.edu.vn; P1 — Trưởng guideline, CVAT sequence_01; nhóm DangAnhTuyen, lớpL23, nhánh bài B, làm trực tiếp Git `main` theo chỉ đạo Lead.
 
 ## 2. Công việc thực tế và đóng góp
 
@@ -12,7 +12,7 @@ Nguyễn Thanh Quang; MSSV2A202603083; 26ai.quangnt@vinuni.edu.vn; P1 — Trư�
 
 T1 đã được người dùng xác nhận: sequence_01 frame0, track4 xe đỗ median0,36 m/s, track7 xe chạy13,05 m/s; ba nhân chứng khớp ở cả ba camera. TEAM.md giữ nguyên ghi nhận T1. Đây không phải xác nhận cờ ở frame sau.
 
-Đã merge P2 health/rules23ea45a và flags4a49a42 vào ThanhQuang, giữ phần nhóm và thay đổi RULES.md có sẵn. Bốn health chính thức giống bốn bản nháp từng dòng:41 track,808 cuboid-frame. Track3 seq01 size_cv0,1111; track2 seq03 yaw180°; track5 seq04 Lmean9,5 m; track90 có8 frame. Thresholds tại44bda4e bật đủ8 rule, mỗi tham số có lý do định lượng, calib_deg0,5 giữ cố định; team/thresholds checkpoint PASS. Chưa có taglock-d27; không đọc/chạy sequence_05.
+Health/rules P2 tại23ea45a và flags tại4a49a42 đã tích hợp trên main; giữ nguyên phần nhóm và thay đổi RULES.md local có sẵn. Bốn health chính thức giống bốn bản nháp từng dòng:41 track,808 cuboid-frame. Track3 seq01 size_cv0,1111; track2 seq03 yaw180°; track5 seq04 Lmean9,5 m; track90 có8 frame. Thresholds tại44bda4e bật đủ8 rule, mỗi tham số có lý do định lượng, calib_deg0,5 giữ cố định; team/thresholds checkpoint PASS. Chưa có taglock-d27; không đọc/chạy sequence_05.
 
 ## 3. Ngưỡng và căn cứ
 
@@ -34,11 +34,11 @@ Sáu rule nền mặc định/siết/nới:8/10/8 cờ;45 giá trị độ nhạ
 
 ## 4. Cờ và quan sát thực tế
 
-Flags chính thức P2 khớp chạy CLI bằng YAML mới: seq01/02/03/04=2/2/6/2. Tám registered rule thực sự được gọi32 lần. Seq01 có calib_step cam03 frame8–19=1,10° tương đương residual và size_drift track3 frame10–19=25%. Hai ruleB không thêm cờ seq01. Tất cả checked/correct vẫn trống.
+Flags chính thức P2 khớp chạy CLI bằng YAML mới: seq01/02/03/04=2/2/6/2. Tám registered rule thực sự được gọi32 lần. Seq01 có calib_step cam03 frame8–19=1,10° tương đương residual và size_drift track3 frame10–19=25%. Hai ruleB không thêm cờ seq01. Tổng12 cờ thuộc9 loại đầu ra từ8 rule; tất cả checked/correct vẫn trống tại main9d2f738; nhật ký P3 đã xác nhận2 cờ seq04 từ P5, P2 chưa đồng bộ flags.
 
-Người dùng cho biết đã chỉnh cuboid track3 trên CVAT "để nó được đúng hơn". API xác nhận10 cuboid frame10–19 khác nhãn gốc sau chuẩn hóa góc±π: Lgốc5,440 m, Lhiện tại4,443 m tại frame10 và4,508 m tại frame19. Đây là xác nhận đã chỉnh sửa, chưa đủ finding để khẳng định cờ gốc đúng/sai hoặc kiểm trọn khoảng. Nhãn gốc vẫn giữ nguyên92 checksum, không khôi phục/ghi đè CVAT. Chưa có một cờ được ghi nhận đã kiểm bằng mắt với finding, phạm vi và ngân sách P3 hợp lệ. Mục này còn PARTIAL.
+Người dùng cho biết đã chỉnh cuboid track3 trên CVAT "để nó được đúng hơn". API xác nhận10 cuboid frame10–19 khác nhãn gốc sau chuẩn hóa góc±π: Lgốc5,440 m, Lhiện tại4,443 m tại frame10 và4,508 m tại frame19. Đây là xác nhận đã chỉnh sửa, chưa đủ finding để khẳng định cờ gốc đúng/sai hoặc kiểm trọn khoảng. Nhãn gốc vẫn giữ nguyên92 checksum, không khôi phục/ghi đè CVAT. Riêng sequence_01 chưa có cờ được ghi nhận đã kiểm bằng mắt với finding, phạm vi và ngân sách P3 hợp lệ. Mục này còn PARTIAL.
 
-Phân công mới do người dùng chuyển từ P3: calibration cam03 frame7–8, mỗi ảnh kiểm riêng track4 và track7; size drift cam01 track3 frame9–10. Bốn ảnh ưu tiên, hai lượt dự phòng trong tổng6. Sáu dòng finding theo track không đồng nghĩa đã dùng6 lượt.
+Phân công do người dùng chuyển từ P3: calibration cam03 frame7–8, mỗi ảnh kiểm riêng track4 và track7; size drift cam01 track3 frame9–10. Bốn vị trí tương ứng sáu cặp frame/camera/track (track4:2, track7:2, track3:2). P3 phải chốt cách tính và trừ ảnh đã mở; nếu tính sáu lượt theo track thì chưa thể dành thêm hai lượt dự phòng. Đây là kế hoạch, chưa phải lượt đã dùng.
 
 | Sequence | Frame | Track ID | Camera | Rule | Phát hiện thực tế | Kết luận cờ | Ảnh đã xem trước đó |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ API đọc lại ngày14/12/2026: frame9 track3 gốc và hiện tại cùng L/W
 
 Tách bốn lớp bằng chứng: (1) nhãn gốc giữ nguyên; (2) nhãn hiện tại từ API sau sửa; (3) quan sát trước sửa chưa có mô tả cụ thể frame/camera được người dùng xác nhận; (4) quan sát sau sửa frame9–10 chưa có finding được xác nhận trong phiên này. Không lấy ảnh hiện tại frame10 làm bằng chứng hình ảnh trước sửa. Nếu thiếu quan sát gốc, đề xuất P3/Lead cho phép người dùng so bản chiếu gốc chỉ đọc trên cùng ảnh đã tính quỹ, bằng công cụ tạm không lưu annotation, hoặc dùng lịch sử annotation trước sửa đã có. Chưa thực hiện đề xuất; không tạo task mới, không khôi phục/ghi đè cuboid. Khi chưa có phương pháp được phép và finding thật, giữ “chưa đủ bằng chứng”.
 
-Ngân sách được cấp 6; đã dùng **chưa xác định**, còn **chưa xác định**. AI tải 0 ảnh và sửa 0 annotation trong phiên này; con số 0 này không phải số lượt người dùng đã dùng. Không suy 10 cuboid đã sửa thành 10 ảnh. Đề nghị P3 xác nhận nhóm/30, seq01/10, P1/6, track3/4/7 mỗi track/3 và danh sách ảnh cũ. Quy tắc một ảnh cam03 kiểm hai track đang chờ P3 chốt: đề xuất tính 1 lượt ảnh, kiểm hạn mức riêng của cả hai track. Công cụ không tự coi đề xuất là xác nhận. Chưa nhận được xác nhận định lượng và danh sách ảnh cụ thể. T1 miễn quỹ theo TEAM, không mở lại.
+Ngân sách được cấp 6; đã dùng **chưa xác định**, còn **chưa xác định**. AI tải 0 ảnh và sửa 0 annotation trong phiên này; con số 0 này không phải số lượt người dùng đã dùng. Không suy 10 cuboid đã sửa thành 10 ảnh. Đề nghị P3 xác nhận nhóm/30, seq01/10, P1/6, track3/4/7 mỗi track/3 và danh sách ảnh cũ. Quỹ gắn track_id: cam03 kiểm hai track có thể cần hai bản ghi/lượt theo track. Chờ P3 chốt cách tính và danh sách trùng ảnh; không mặc định bốn vị trí là bốn lượt hoặc còn hai lượt dự phòng. Chưa nhận được xác nhận định lượng và danh sách ảnh cụ thể. T1 miễn quỹ theo TEAM, không mở lại.
 
 ## 5. Thay đổi nhận định có căn cứ
 
@@ -74,14 +74,14 @@ Ngân sách được cấp 6; đã dùng **chưa xác định**, còn **chưa x�
 
 ## 7. Bằng chứng, QA và giới hạn
 
-Chính thức: TEAM.md mụcT1; ket-qua/thresholds.yaml; bốn health và flags của P2; báo cáo này. Commit nguồn P223ea45a/4a49a42; threshold P144bda4e; PR#1 từThanhQuang sangmain, không tự merge.
+Chính thức: TEAM.md mụcT1; ket-qua/thresholds.yaml; bốn health và flags của P2; báo cáo này. Commit nguồn P223ea45a/4a49a42; threshold P144bda4e. PR#1/#2 đã đóng theo thông tin Lead; chỉ làm trực tiếp main.
 Local: P1_final_analysis.json; P1_rule_invocations.csv; P1_branchB_comparison.csv; P1_support_drop_measurements.csv; P1_acceleration_measurements.csv; P1_camera_residual_summary.csv (12 nhóm), P1_camera_segments.csv (4 đoạn); P1_cvat_recheck.json; P1_review.html và P1_review_instructions.md.
-Đã cập nhật review v2 và P1_review_queue.csv theo bốn ảnh ưu tiên, hai lượt dự phòng; giữ trạng thái review v1 để đối chiếu lịch sử. P1_final_findings.csv có sáu dòng **chờ xác nhận**, không phải nhật ký sáu lượt đã xem. P1_handoff_to_P2_P3.md có bảng đúng mẫu, số calibration, đối chiếu nhãn gốc/API hiện tại và tin nhắn hoàn chỉnh cho Tá/Đức; đã soạn, chưa gửi. P1_t3_evidence.json, P1_track3_original_vs_current.csv và P1_calibration_priority_evidence.csv giữ bằng chứng số local; không push local/ hoặc dữ liệu thô.
+Review v2 và P1_review_queue.csv giữ bốn vị trí ưu tiên; cách tính quỹ trong giao diện cũ chưa được P3 xác nhận nên không dùng giao diện đó để kết luận ngân sách. Giữ trạng thái review v1 để đối chiếu lịch sử. P1_final_findings.csv có sáu dòng **chờ xác nhận**, không phải nhật ký sáu lượt đã xem. P1_handoff_to_P2_P3.md có bảng đúng mẫu, số calibration, đối chiếu nhãn gốc/API hiện tại và tin nhắn hoàn chỉnh cho Tá/Đức; đã soạn, chưa gửi. P1_t3_evidence.json, P1_track3_original_vs_current.csv và P1_calibration_priority_evidence.csv giữ bằng chứng số local; không push local/ hoặc dữ liệu thô.
 Đã chuẩn bị nội dung cho P3 check_report và P5 slide1, chưa ghi đè file của họ. Chưa có present.pdf để soát tại lần đồng bộ main này. AI hỗ trợ code/số liệu/soạn văn bản; người dùng tự xem ảnh. Không ghi công cụ local thành điểm cộng khi chưa Lead giao.
 Kiểm thử19 assertion hành vi8 rule và13 assertion reviewJS PASS; CLI khớp12 cờ chính thức;92 checksum gốc không đổi; pip check PASS. Test repo tests/test_labkit.py:82 FAIL do fixture thay Nguyen Van An trong TEAM đã chứa tên thật. Đề xuất bản sửa fixture độc lập cho Lead, không sửa checker/test chính thức để ép PASS.
-Chưa đủ điều kiện checkpoint flags vì thiếu audit_log/check_report; holdout thiếu tag và kết quả P2; submit thiếu QC6/decision/PDF/hồ sơ nhóm hoàn chỉnh. Không tạo dữ liệu giả để vượt mốc. Không có precision/recall hoặc tuyên bố100% accuracy, không có điểm coach.
+Checkpoint flags hiện PASS cấu trúc sau commit P3efc68c5; chưa đủ xác nhận nội dung để khóa vì10 cờ còn chờ và12 dòng flags chưa điền checked/correct. Holdout thiếu tag/kết quả P2; submit thiếu QC6/decision/PDF/hồ sơ nhóm hoàn chỉnh. Precision riêng P1 chưa xác định; nhóm tạm2/2 trên hai cờ P5 đã xem, không đại diện12 cờ. Không có recall, tuyên bố100% accuracy hoặc điểm coach.
 
-Đồng bộ cuối theo chỉ đạo Lead: PR#1 đã merge từ bên ngoài, main ban đầu4e627f0. Đã chuyển sang main/pull --ff-only, tích hợp chọn lọc toàn bộ phần báo cáo còn thiếu từ c764998. Fetch tiếp nhận4b5daca của Đức, pull --ff-only giữ nguyên báo cáo P2 mới và ba Exit ticket. Không tạo nhánh/PR mới. PR#2 chỉ thay báo cáo này; phần hữu ích đã giữ lại và sẽ đóng khi xác minh có trên remote main. RULES.md sửa từ trước được bảo toàn ngoài commit. Người dùng cho phép tiếp tục và yêu cầu ghi rõ mục chờ; chưa cung cấp finding theo frame/camera hoặc số lượt.
+Đồng bộ ngày14/12/2026: ban đầu origin/main8414dc2, sau đó nhận commit P3efc68c5 qua merge9d2f738 và pull --ff-only thành công. P3 thêm audit_log (2 lượt P5), check_report (precision2/2 trên2 cờ đã xem và12 nhóm residual), báo cáo cá nhân; hiện có4/5 báo cáo, thiếu P4. RULES.md local có thay đổi từ trước được bảo toàn ngoài commit. Phản hồi “ok xác nhận” cho phép tiếp tục nhưng không chứa finding từng frame hoặc số lượt; không dùng làm xác nhận đúng/sai.
 
 ## 8. Exit ticket — đã được cá nhân xác nhận hiểu
 
@@ -97,7 +97,7 @@ Còn cần: P3 đối chiếu ngân sách/ảnh đã mở khi sửa CVAT; ngư�
 
 ## 9. Nội dung slide1 bàn giao P5
 
-P1 — Guideline và kiểm định sequence_01: giữ8 rule, calib_deg0,5°; T1/T2 đã xong. Hai ứng viên T3: cam03 frame8–19 residual tương đương1,10° và track3 frame10–19 drift gốc25%. Nhóm xe đỗ/chạy cam03 tăng1,622/3,092→18,779/20,410 px. Track3 đã sửa10 cuboid; phải tách bằng chứng gốc và sau sửa. P3 cấp6 lượt, bốn ảnh ưu tiên và hai lượt dự phòng; số đã dùng đang đối chiếu. T3 PARTIAL, chưa có precision/accuracy được xác nhận. Slide chỉ dùng bảng/sơ đồ, không đưa ảnh dữ liệu; P5 tích hợp vào present.pdf khi có finding/log thật. Chưa có PDF để xác nhận đã soát slide hoàn chỉnh.
+P1 — Guideline và kiểm định sequence_01: giữ8 rule, calib_deg0,5°; T1/T2 đã xong. Hai ứng viên T3: cam03 frame8–19 residual tương đương1,10° và track3 frame10–19 drift gốc25%. Nhóm xe đỗ/chạy cam03 tăng1,622/3,092→18,779/20,410 px. Track3 đã sửa10 cuboid; phải tách bằng chứng gốc và sau sửa. P3 cấp6 lượt; bốn vị trí có thể là sáu lượt theo track, chưa xác định số đã dùng/còn lại hoặc lượt dự phòng. T3 PARTIAL, chưa có precision/accuracy được xác nhận. Slide chỉ dùng bảng/sơ đồ, không đưa ảnh dữ liệu; P5 tích hợp vào present.pdf khi có finding/log thật. Chưa có PDF để xác nhận đã soát slide hoàn chỉnh.
 
 ## 10. Bằng chứng bổ sung và bàn giao trực tiếp trên main
 
@@ -148,76 +148,32 @@ Toàn 20 frame: CV L/W/H gốc=0,111111/0/≈0, hiện tại=0,011606/0,025931/0
 | sequence_04/cam03 | 60/76 | 1.795/2.919 | 1.124 | 136/208 | 65.4% |
 | sequence_04/cam05 | 80/63 | 3.083/2.306 | -0.777 | 143/208 | 68.8% |
 
-Bảng dùng median gộp mọi đối tượng-frame, khác median của median theo frame ở mục 6. Tổng 1.913 cặp; mỗi nhóm đủ 20/20 frame có hai nhóm xe. Mẫu số gồm mọi cuboid-frame, kể cả ngoài FOV; không phải độ phủ riêng vật nhìn thấy. Góc residual tương đương không phải góc xoay calibration thật. Không có ground truth hoàn chỉnh; precision chỉ tính trên cờ có xác nhận thực tế. Hai dấu hiệu implied_speed/abrupt_acceleration cùng track không phải hai lỗi gốc độc lập. Bảng local/P1_camera_segments.csv giữ đối chiếu calibration seq01 và đồng bộ seq03. Chưa có check_report.md chính thức để xác nhận P3 đã tích hợp; P3 cần đưa đủ bảng này, bảng đoạn và giới hạn vào báo cáo.
+Bảng dùng median gộp mọi đối tượng-frame, khác median của median theo frame ở mục 6. Tổng 1.913 cặp; mỗi nhóm đủ 20/20 frame có hai nhóm xe. Mẫu số gồm mọi cuboid-frame, kể cả ngoài FOV; không phải độ phủ riêng vật nhìn thấy. Góc residual tương đương không phải góc xoay calibration thật. Không có ground truth hoàn chỉnh; precision chỉ tính trên cờ có xác nhận thực tế. Hai dấu hiệu implied_speed/abrupt_acceleration cùng track không phải hai lỗi gốc độc lập. Bảng local/P1_camera_segments.csv giữ đối chiếu calibration seq01 và đồng bộ seq03. Check_report P3 tại9d2f738 đã có đủ12 nhóm với N và median gộp gần khớp bảng P1 ở mức làm tròn; chưa có cột cơ hội/độ phủ. Bảng đoạn P3 dùng số khác bảng median-theo-frame mục6 (ví dụ seq01 cam03 trước lỗi1,37/2,89px so với1,622/3,092px); cần P3 thống nhất cách tổng hợp và nguồn, không thay số hoặc trộn hai thống kê. Bàn giao giữ cả số và giới hạn của P1 để đối chiếu.
 
-### 10.4. Bàn giao theo mẫu Lead — dữ liệu số đã sẵn sàng, finding ảnh còn chờ
+### 10.4. Tin nhắn bàn giao Tá và Đức — đã soạn, chưa gửi
 
-Tá và Đức ơi, P1 bàn giao sequence_01: T1/T2 hoàn thành; T3 còn chờ finding trực quan cụ thể và đối chiếu quỹ. Người dùng đã đồng ý tiếp tục, chưa cung cấp mô tả theo frame hoặc số lượt. Sáu dòng dưới là số liệu và vị trí chờ xác nhận trên bốn ảnh, chưa phải sáu lượt đã xem; không chép thành audit_log thực tế và chưa đề nghị điền checked/correct.
+Tá ơi: đã nhận audit_log/check_report/báo cáo P3 tại9d2f738, gồm2 finding P5 seq04 và đủ12 nhóm residual. P1 được cấp6 lượt nhưng đã dùng/còn lại chưa xác định; nhờ đối chiếu ảnh đã mở khi sửa track3, trừ trùng và chốt bốn vị trí/sáu cặp theo track. Sáu dòng P1 vẫn chờ finding, chưa ghi thành lượt thật. Nhờ bổ sung độ phủ ở mục10.3 và thống nhất cách tổng hợp bảng đoạn P3 với median-theo-frame P1 mục6; số khác không được trộn. Ngưỡng P1 giữ nguyên như YAML hiện hành, không chỉnh theo hold-out.
 
-sequence_01 | frame=7 | cam=cam03 | track_id=4 | reviewer=P1 | rule=calib_step
+Đức ơi: check_report/audit_log đã có finding thật của P5 seq04 tại frame5/cam01 track5 (LBL) và90 (LBL/MDL); flags_04 còn trống checked/correct, nhờ cập nhật theo nguồn P3/P5. Seq01: calibration cam03 frame8–19 (1,10°>0,5°) nghi SNS; size drift gốc track3 frame10–19 dài+25% nghi LBL, cả hai vẫn thiếu finding P1. Frame10 sau sửa L+2,108%, W+4,706% không thay bằng chứng gốc. Checkpoint flags PASS cấu trúc nhưng chưa đủ xác nhận10 cờ còn lại. Sau đủ T3, Đức khóa/push lock-d27 rồi chạy05 đúng một lần.
 
-- reason: Cờ cam03 frame8–19 residual tương đương 1,10° > 0,5°; frame7 là đối chứng.
-- finding: Số liệu gốc: residual=1.194 px; tốc độ bước trước→frame=0.360 m/s. Chưa có mô tả quan sát trực quan theo frame.
-- trước/sau sửa: Nguồn gốc; API không ghi nhận track này đã sửa.
-- kết luận: Chưa đủ bằng chứng trực quan; chưa chốt đúng/sai.
-
-sequence_01 | frame=7 | cam=cam03 | track_id=7 | reviewer=P1 | rule=calib_step
-
-- reason: Cờ cam03 frame8–19 residual tương đương 1,10° > 0,5°; frame7 là đối chứng.
-- finding: Số liệu gốc: residual=3.030 px; tốc độ bước trước→frame=12.485 m/s. Chưa có mô tả quan sát trực quan theo frame.
-- trước/sau sửa: Nguồn gốc; API không ghi nhận track này đã sửa.
-- kết luận: Chưa đủ bằng chứng trực quan; chưa chốt đúng/sai.
-
-sequence_01 | frame=8 | cam=cam03 | track_id=4 | reviewer=P1 | rule=calib_step
-
-- reason: Cờ cam03 frame8–19 residual tương đương 1,10° > 0,5°; frame7 là đối chứng.
-- finding: Số liệu gốc: residual=18.973 px; tốc độ bước trước→frame=0.613 m/s. Chưa có mô tả quan sát trực quan theo frame.
-- trước/sau sửa: Nguồn gốc; API không ghi nhận track này đã sửa.
-- kết luận: Chưa đủ bằng chứng trực quan; chưa chốt đúng/sai.
-
-sequence_01 | frame=8 | cam=cam03 | track_id=7 | reviewer=P1 | rule=calib_step
-
-- reason: Cờ cam03 frame8–19 residual tương đương 1,10° > 0,5°; frame7 là đối chứng.
-- finding: Số liệu gốc: residual=23.638 px; tốc độ bước trước→frame=13.839 m/s. Chưa có mô tả quan sát trực quan theo frame.
-- trước/sau sửa: Nguồn gốc; API không ghi nhận track này đã sửa.
-- kết luận: Chưa đủ bằng chứng trực quan; chưa chốt đúng/sai.
-
-sequence_01 | frame=9 | cam=cam01 | track_id=3 | reviewer=P1 | rule=size_drift
-
-- reason: Cờ nhãn gốc track3 frame10–19 tăng chiều dài 25%; frame9 là đối chứng.
-- finding: Gốc L/W/H=4.351687/1.924454/1.537541 m; hiện tại=4.351687/1.924454/1.537541 m. Chưa có finding trước/sau sửa cụ thể.
-- trước/sau sửa: Frame9 không đổi.
-- kết luận: Chưa đủ bằng chứng trực quan; chưa chốt đúng/sai.
-
-sequence_01 | frame=10 | cam=cam01 | track_id=3 | reviewer=P1 | rule=size_drift
-
-- reason: Cờ nhãn gốc track3 frame10–19 tăng chiều dài 25%; frame9 là đối chứng.
-- finding: Gốc L/W/H=5.439609/1.924454/1.537541 m; hiện tại=4.443421/2.015017/1.537541 m. Chưa có finding trước/sau sửa cụ thể.
-- trước/sau sửa: API hiện tại là sau sửa; max drift 4,706% do W, L=2,108%; không thay bằng chứng gốc.
-- kết luận: Chưa đủ bằng chứng trực quan; chưa chốt đúng/sai.
-
-Calibration: nhóm đỗ/chạy 1,622/3,092→18,779/20,410 px; cả hai cùng tăng, nghi calibration, SNS chỉ là đề xuất nếu quan sát xác nhận. Track3: drift gốc 25%; hiện tại frame10 max drift 4,706% do chiều rộng, riêng chiều dài 2,108%; LBL chỉ đề xuất sau finding nhãn gốc. Không dùng bản sau sửa làm bằng chứng ảnh trước sửa.
-
-Tá: đã cấp P1 6 lượt (4 ảnh ưu tiên, 2 dự phòng), số đã dùng/còn lại chưa xác định. Nhờ đối chiếu lịch sử khi sửa track3, ảnh trùng và hạn mức nhóm30/seq01=10/mỗi track3; chốt cách tính ảnh xem hai track. Chỉ Tá ghi audit_log/check_report. Bảng 12 sequence×camera, n mẫu/độ phủ và bảng đoạn đã có trong báo cáo P1 trên main và các CSV local; chưa có check_report chính thức để soát tích hợp. Precision chỉ tính trên cờ đã xác nhận.
-
-Đức: giữ quyền chốt checked/correct. Checkpoint team/thresholds PASS; flags còn thiếu audit_log/check_report. Chưa có remote tag lock-d27 hoặc flags_holdout.csv. Sau khi đủ T1–T3 và flags PASS, Đức mới commit/push lock-d27 rồi chạy sequence_05 đúng một lần; P1 không chạy thay.
+Chưa xác định được kênh nhắn nhóm trong phiên này; xuất nội dung để người dùng gửi. local/P1_handoff_to_P2_P3.md chứa sáu bản ghi, nguồn gốc/sau sửa, bảng residual và kết quả checkpoint; local/ không push.
 
 ## 11. Kiểm tra nộp bài và phần chờ
 
-Đã chạy CLI chỉ soát hồ sơ: `team`/`thresholds` **PASS (exit0)**; `flags`/`holdout`/`submit` **FAIL (exit1)**. Lệnh checkpoint holdout chỉ kiểm tệp đầu ra, không chạy checker hoặc đọc sequence05. Không tạo/di chuyển tag. Checkpoint không xác minh nội dung finding hay chấm điểm; checked/correct trống vẫn được checker cấu trúc chấp nhận nên cần soát thủ công.
+Đã chạy lại đủ năm CLI sau khi pull9d2f738: `team`/`thresholds`/`flags` **PASS (exit0)**; `holdout`/`submit` **FAIL (exit1)**. Checkpoint flags chỉ xác minh cấu trúc, không chứng minh12 cờ đã được kiểm; P3 mới có2 cờ P5 xác nhận và10 cờ còn chờ. Checkpoint holdout chỉ kiểm tệp đầu ra, không chạy checker hoặc đọc sequence05. Không tạo/di chuyển tag. Chưa có remote lock-d27.
 
 | Mục còn thiếu | Phụ trách | Ảnh hưởng / việc tiếp theo |
 | --- | --- | --- |
 | Finding cam03 frame7–8 track4/7; cam01 frame9–10 track3, tách trước/sau sửa | P1/người dùng; P3 đối chiếu | T3 P1 còn PARTIAL; chưa chốt đúng/sai, SNS/LBL hoặc precision |
 | Lịch sử ảnh khi sửa track3, số đã dùng/còn lại P1/6, seq01/10, mỗi track/3 | P3 + P1 | Chưa xác minh hạn mức; không mặc định dùng 0/còn 6, không suy 10 cuboid=10 ảnh |
-| ket-qua/audit_log.csv, ket-qua/check_report.md | P3 Tá | Checkpoint flags FAIL; cần finding thật và bảng residual 12 nhóm |
-| checked/correct bốn flags, tag remote lock-d27 | P2 Đức | 12 cờ đều chưa có quyết định; chỉ khóa sau đủ T1–T3/flags PASS |
+| Bổ sung lượt P1/P2/P4 vào audit_log và thống nhất bảng đoạn/độ phủ trong check_report | P3 Tá | Đã có2 lượt P5,12 nhóm residual; flags PASS cấu trúc,10 cờ còn chờ finding |
+| checked/correct bốn flags, tag remote lock-d27 | P2 Đức | 12 dòng flags còn trống;2 cờ P5 đã có finding trong log,10 cờ còn chờ; chỉ khóa sau đủ T1–T3 |
 | ket-qua/flags_holdout.csv | P2 Đức | Holdout FAIL; chỉ chạy một lần sau khóa, không đọc trước dữ liệu05 |
 | ket-qua/qc6.csv, ket-qua/decision.md | P4 Lâm | Submit FAIL; mọi Hold/Rework cần điều kiện và đơn vị nhỏ nhất |
 | ket-qua/present.pdf | P5 Tuyền/Lead | Submit FAIL; chưa có slide1 để rà PDF, nội dung P1 đã sẵn sàng |
 | report/team/group_report.md | P5 Tuyền | Còn placeholder và câu nói đã khóa khi chưa có tag; phải cập nhật theo thực tế |
-| Báo cáo 2A202603213_LeTrungTa.md, 2A202603025_TranThoLam.md | P3/P4 | Chưa có hai báo cáo, hiện đủ ba/năm; P2 đã push báo cáo và ba Exit ticket tại4b5daca, phần soi vẫn chờ |
-| Báo cáo P5 có ba Exit ticket nhưng phần đóng góp/finding còn mục chờ | P5 Tuyền | Cần điền trải nghiệm và bằng chứng thật; không lấy finding người khác |
+| Báo cáo 2A202603025_TranThoLam.md và hoàn thiện phần còn chờ trong các báo cáo | P4 và từng thành viên | Đã có4/5 báo cáo, P3 mới bổ sung tại9d2f738; P3 còn phần quan sát cá nhân/phản tư cần tự xác nhận |
+| Báo cáo P5 có ba Exit ticket nhưng phần đóng góp/finding còn mục chờ | P5 Tuyền + P2 Đức | Hai finding seq04 đã có trong audit_log/check_report; flags_04 vẫn trống checked/correct, Đức cần cập nhật theo nguồn P3/P5 |
 | Tên repo đúng mẫu SUBMISSION.md; nộp LMS từng người | Lead + cả nhóm | Repo hiện public nhưng tên khác mẫu K5-<Level>-DAY27-<TenNhom>-FusionAudit; Lead đối chiếu coach, không tự đổi URL; chưa có bằng chứng cả năm đã nộp LMS |
 
 Slide1: P1_slide01_content.md đủ sáu ngưỡng, hai tham số B0,20/35,0, calib_deg0,5,41 track/808 cuboid-frame, so sánh12/14/12 và giới hạn. Chưa có PDF để xác nhận nội dung slide thực tế. Không ghi đè phần P3/P4/P5. Kết quả21 assertion review ngân sách đã PASS ở phiên trước; không phát triển thêm giao diện/thuật toán. Test gốc vẫn có lỗi fixture đã biết tại tests/test_labkit.py:82, không sửa test/checker để ép PASS.
