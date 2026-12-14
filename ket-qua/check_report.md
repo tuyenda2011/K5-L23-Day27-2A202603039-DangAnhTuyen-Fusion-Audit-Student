@@ -2,14 +2,14 @@
 
 **P3: Lê Trung Tá — 2A202603213. Bản T3 đang hoàn thiện, chưa khóa ngưỡng.**
 
-Số cờ lấy từ `flags_01..04.csv` đã cung cấp (12 cờ). Cập nhật theo bàn giao soi CVAT của P5 – Đặng Anh Tuyền (sequence_04, frame 5, cam01): 2 cờ đã xem, cả hai đúng. Bản flags gửi trước đó còn trống checked/correct; P2 cần đồng bộ hai dòng tương ứng thành yes/yes. P3 chưa trực tiếp xem ảnh; các phát hiện dưới đây là kết quả P5 bàn giao. 10 cờ còn lại chưa kiểm chứng; không xem 0/0 là precision bằng 0%.
+Số cờ lấy từ `flags_01..04.csv` đã cung cấp (12 cờ). Cập nhật theo bàn giao soi CVAT của P5 – Đặng Anh Tuyền (sequence_04, frame 5, cam01): 2 cờ đã xem, cả hai đúng. Bản flags gửi trước đó còn trống checked/correct; P2 cần đồng bộ hai dòng tương ứng thành yes/yes. P3 chưa trực tiếp xem ảnh; các phát hiện dưới đây là kết quả P5 bàn giao. P1 – Nguyễn Thanh Quang thông báo hoàn thành T1/T2 và push báo cáo lên main (commit `8414dc2`, chưa xác minh độc lập); hai cờ seq01 có thêm bằng chứng định lượng nhưng chưa xác nhận trực quan đầy đủ. 10 cờ còn lại chưa kiểm chứng; không xem 0/0 là precision bằng 0%.
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | sequence_01 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | cam03, frame 8–19, 1.10°; có bằng chứng residual, chưa xác nhận CVAT. |
+| calib_step | sequence_01 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | cam03, frame 8–19, 1.10°; P1/P3 có bằng chứng residual, nghi SNS; chưa xác nhận CVAT. |
 | moving_only | sequence_03 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | cam05, frame 0–9, 9.7 px theo rule; có bằng chứng residual, chưa xác nhận CVAT. |
 | size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | Track 5, frame 5, cam01: P5 xác nhận hộp dài sai (LBL). |
-| size_drift | sequence_01 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 3, frame 10–19, 25%; chưa kiểm. |
+| size_drift | sequence_01 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 3, frame 10–19: P1 đo 4.352 → 5.440 m (+25%); nghi LBL; chưa xác nhận CVAT. |
 | yaw_flip | sequence_03 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 2, frame 6–9; health ghi 180°; chưa kiểm. |
 | implied_speed | sequence_03 | 2 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 4 và 6, frame 11–12, 84 m/s; chưa kiểm. |
 | no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | Track 90, frame 5, cam01: P5 xác nhận ghost box (LBL/MDL). |
@@ -30,13 +30,28 @@ Số cờ lấy từ `flags_01..04.csv` đã cung cấp (12 cờ). Cập nhật 
 - Nhật ký: ghi 2 dòng theo hai track trong bàn giao P5 (cùng frame 5/cam01). Tạm tính 2 lượt trong quỹ 30, còn 28; sequence_04 dùng 2/10 và mỗi track 1/3. Nếu P5 xác nhận chỉ có một lượt mở ảnh dùng chung, cần thống nhất cách tính theo quy tắc coach trước khi chốt quỹ.
 - P2 cập nhật `flags_04.csv`: cả hai dòng `checked=yes`, `correct=yes`. Chưa xác nhận P2 đã lưu/push thay đổi.
 
+## Bàn giao phân tích sequence_01 – P1 (Nguyễn Thanh Quang)
+
+P1 thông báo đã hoàn thành T1/T2, bổ sung bảng residual 12 nhóm camera và báo cáo cá nhân trên main, commit `8414dc2`. Đây là thông tin bàn giao, chưa đối chiếu trực tiếp commit hoặc mã tính residual của P1.
+
+| Camera / khoảng frame | Xe đỗ P1 (px) | Xe chạy P1 (px) | Xe đỗ P3 (px) | Xe chạy P3 (px) |
+| --- | ---: | ---: | ---: | ---: |
+| cam03 / 0–7 | 1.622 | 3.092 | 1.37 | 2.89 |
+| cam03 / 8–19 | 18.779 | 20.410 | 18.71 | 20.53 |
+
+- `calib_step`: 1.10° > 0.5°, frame 8–19. Theo P1, residual xe đỗ tăng 17.157 px, xe chạy tăng 17.318 px; theo P3, tăng 17.34 và 17.64 px. Hai bộ số liệu cùng ủng hộ nghi vấn calibration (SNS). P1 xác nhận đã tái lập median gộp của P3 (1.371/2.889 → 18.707/20.528 px, N=32/32 → 48/37); P1 dùng median theo frame, P3 dùng median trên toàn bộ cặp hợp lệ trong khoảng frame. Giữ nguyên các số làm tròn trong bảng, không trộn hai phương pháp.
+- `size_drift`: track 3, frame 10–19, chiều dài tăng từ 4.352 lên 5.440 m (+1.088 m, +25%), vượt ngưỡng lệch 10% của rule. Nghi lỗi nhãn LBL.
+- P1 xác nhận chưa có đủ bằng chứng trực quan. Giữ trống `checked` và `correct` cho cả hai cờ; không tăng số cờ đã xem hay precision.
+- P1 báo có sáu bản ghi pending và chưa sử dụng lượt dự phòng xác nhận. Chưa nhận sáu dòng chi tiết hoặc lịch sử mở ảnh khi sửa/đối chiếu track 3. Không thêm dòng audit giả định; yêu cầu P1 gửi từng lượt thực tế (frame, track_id, camera, reason, finding), kể cả lượt đã mở nhưng chưa đủ để kết luận. Lượt làm quen T1 frame 0 không tính quỹ theo tài liệu lab.
+- Quỹ đang ghi nhận: 2/30 lượt của P5, còn 28 theo nhật ký hiện có. Chưa xác nhận tổng thực tế nếu còn lượt chưa bàn giao. Đề xuất P1 tối đa 6 lượt: 4 lượt calibration (một xe đỗ và một xe chạy tại frame 7, 8 trên cam03; track 4 và 7 là ứng viên), 2 lượt size_drift (track 3, frame 9, 10, camera nhìn rõ). Chỉ ghi những lượt thực tế; kiểm tra hạn mức 3/track và 10/sequence trước khi mở.
+
 ## Sequence sạch (nếu có) và ngưỡng đã chỉnh vì nó
 
-Cả bốn sequence đều có cờ tự động (2, 2, 6, 2). Sequence_04 có hai cờ đúng đã được P5 xác nhận. Chưa đủ bằng chứng kết luận sequence_01–03 sạch hay có lỗi thật; không có sequence nào được xác nhận sạch. Chưa ghi nhận điều chỉnh ngưỡng do P3 thực hiện; `thresholds.yaml` của P1 đang ở trạng thái chưa khóa. P1/P2 cần đối chiếu số sự kiện support drop và acceleration trong chú thích ngưỡng với số cờ xuất ra.
+Cả bốn sequence đều có cờ tự động (2, 2, 6, 2). Sequence_04 có hai cờ đúng đã được P5 xác nhận. Chưa đủ bằng chứng kết luận sequence_01–03 sạch hay có lỗi thật; không có sequence nào được xác nhận sạch. Chưa ghi nhận điều chỉnh ngưỡng do P3 thực hiện; `thresholds.yaml` của P1 đang ở trạng thái chưa khóa. Theo bàn giao mới của P1, ba bước support drop tương ứng hai cờ và bốn đỉnh gia tốc tương ứng hai cờ. Không còn coi đây là mâu thuẫn đếm cờ; chưa kiểm tra độc lập mã luật mở rộng. P1 yêu cầu giữ nguyên YAML.
 
 ## Phân biệt đồng bộ và calibration
 
-Kết quả từ `load_context` với dữ liệu practice và bộ ngưỡng của nhóm. N là số cặp hình chiếu–detection được giữ, không phải số lượt mở ảnh.
+Kết quả từ `load_context` với dữ liệu practice và bộ ngưỡng của nhóm. N là số cặp hình chiếu–detection được giữ, không phải số lượt mở ảnh. P3 gộp tất cả residual hợp lệ của từng nhóm trong khoảng frame rồi lấy median; P1 lấy median theo frame rồi tổng hợp theo đoạn. P1 đã tái lập số P3 với ba chữ số thập phân (1.371/2.889 → 18.707/20.528 px); bảng giữ nguyên số làm tròn hai chữ số.
 
 | Sequence | Camera | Frame | Xe đỗ (median px) | N | Xe chạy (median px) | N | Chênh lệch (px) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -53,23 +68,24 @@ Kết quả từ `load_context` với dữ liệu practice và bộ ngưỡng c�
 
 ## Nhánh B – Độ lệch trung vị xe đỗ / xe chạy theo từng camera
 
-Thống kê gộp frame 0–19 của từng sequence từ `local/P3_camera_residuals.csv`, sử dụng `load_context` và bộ ngưỡng practice hiện tại. N là số cặp hình chiếu–detection được giữ, không phải số ảnh mở. Gap = median xe chạy − median xe đỗ, đơn vị px.
+Thống kê gộp frame 0–19 của từng sequence từ `local/P3_camera_residuals.csv`, sử dụng `load_context` và bộ ngưỡng practice hiện tại. N là số cặp hình chiếu–detection được giữ, không phải số ảnh mở. Gap = median xe chạy − median xe đỗ, đơn vị px. Độ phủ ở đây là N cặp giữ được / tổng cuboid-frame của nhóm tốc độ trên sequence cho mỗi camera (xe đỗ: speed_ms ≤ 1; xe chạy: > 1). Mẫu số lấy từ 4 bảng track_health; mỗi camera có 120/80 cơ hội đỗ/chạy ở seq01–03, 128/80 ở seq04 (gồm track 90 có 8 frame). Đây là độ phủ trên toàn bộ cơ hội track-frame, không phải tỷ lệ match trong vùng nhìn camera; gồm cả đối tượng ngoài vùng nhìn và không có detection. Chưa có mẫu số chỉ tính hình chiếu hợp lệ trong FOV.
 
-| Sequence | Camera | Xe đỗ (px) | N đỗ | Xe chạy (px) | N chạy | Gap (px) |
+| Sequence | Camera | Xe đỗ (px) | N đỗ / cơ hội (% phủ) | Xe chạy (px) | N chạy / cơ hội (% phủ) | Gap (px) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| sequence_01 | cam01 | 2.41 | 120 | 2.01 | 69 | -0.40 |
-| sequence_01 | cam03 | 15.84 | 80 | 13.28 | 69 | -2.56 |
-| sequence_01 | cam05 | 2.44 | 100 | 2.15 | 60 | -0.29 |
-| sequence_02 | cam01 | 1.70 | 100 | 2.31 | 70 | +0.61 |
-| sequence_02 | cam03 | 1.60 | 60 | 3.06 | 71 | +1.46 |
-| sequence_02 | cam05 | 2.07 | 80 | 2.50 | 60 | +0.43 |
-| sequence_03 | cam01 | 2.19 | 120 | 1.71 | 69 | -0.48 |
-| sequence_03 | cam03 | 2.05 | 80 | 2.23 | 69 | +0.18 |
-| sequence_03 | cam05 | 2.08 | 100 | 9.59 | 61 | +7.51 |
-| sequence_04 | cam01 | 2.58 | 120 | 2.09 | 76 | -0.49 |
-| sequence_04 | cam03 | 1.79 | 60 | 2.92 | 76 | +1.13 |
-| sequence_04 | cam05 | 3.08 | 80 | 2.31 | 63 | -0.77 |
+| sequence_01 | cam01 | 2.41 | 120/120 (100.0%) | 2.01 | 69/80 (86.2%) | -0.40 |
+| sequence_01 | cam03 | 15.84 | 80/120 (66.7%) | 13.28 | 69/80 (86.2%) | -2.56 |
+| sequence_01 | cam05 | 2.44 | 100/120 (83.3%) | 2.15 | 60/80 (75.0%) | -0.29 |
+| sequence_02 | cam01 | 1.70 | 100/120 (83.3%) | 2.31 | 70/80 (87.5%) | +0.61 |
+| sequence_02 | cam03 | 1.60 | 60/120 (50.0%) | 3.06 | 71/80 (88.8%) | +1.46 |
+| sequence_02 | cam05 | 2.07 | 80/120 (66.7%) | 2.50 | 60/80 (75.0%) | +0.43 |
+| sequence_03 | cam01 | 2.19 | 120/120 (100.0%) | 1.71 | 69/80 (86.2%) | -0.48 |
+| sequence_03 | cam03 | 2.05 | 80/120 (66.7%) | 2.23 | 69/80 (86.2%) | +0.18 |
+| sequence_03 | cam05 | 2.08 | 100/120 (83.3%) | 9.59 | 61/80 (76.2%) | +7.51 |
+| sequence_04 | cam01 | 2.58 | 120/128 (93.8%) | 2.09 | 76/80 (95.0%) | -0.49 |
+| sequence_04 | cam03 | 1.79 | 60/128 (46.9%) | 2.92 | 76/80 (95.0%) | +1.13 |
+| sequence_04 | cam05 | 3.08 | 80/128 (62.5%) | 2.31 | 63/80 (78.8%) | -0.77 |
 
+- Tổng: 12/12 nhóm camera có dữ liệu cho cả hai nhóm chuyển động. 1,913/2,424 cơ hội track-frame-camera có residual (78.9%): xe đỗ 1,100/1,464 (75.1%), xe chạy 813/960 (84.7%). Các số N và mẫu số không phải quỹ mở ảnh.
 - Seq01/cam03: cả hai nhóm có residual cao (15.84 và 13.28 px), trong khi cam01/cam05 của cùng sequence có median 2.01–2.44 px. Kết hợp phân tích theo khoảng frame ở trên, nghi calibration từ frame 8.
 - Seq03/cam05: xe đỗ 2.08 px, xe chạy 9.59 px, gap +7.51 px; phù hợp dấu hiệu nghi đồng bộ. Giá trị gap gộp không đồng nhất với median gap theo frame của rule `moving_only`.
 - Mười tổ hợp còn lại có median 1.60–3.08 px; không có dấu hiệu nổi bật tương tự trên thống kê gộp. Không kết luận các sequence sạch hoặc tất cả frame đều tốt.
@@ -79,8 +95,16 @@ Thống kê gộp frame 0–19 của từng sequence từ `local/P3_camera_resid
 
 Recall: chưa xác định (chưa có tập lỗi được nhóm xác nhận; chỉ tính nếu thực hiện nhánh C).
 
+## Đối chiếu quỹ mở ảnh – P1 (pending)
+
+Theo RULES.md và TEAM.md, quỹ gắn với track_id, mỗi lượt một dòng; xem lại ảnh đã mở không tốn thêm. Đề xuất đối chiếu bằng khóa (seq, frame, cam, track_id), không tính reviewer/reason/rule như một lượt mới nếu chỉ xem lại cùng ảnh cho cùng track. Hai track trên cùng frame/camera là hai khóa track khác nhau; tạm đếm riêng theo quy định gắn track_id, hỏi coach nếu có cách tính ảnh dùng chung khác. Không xóa lịch sử khi cập nhật finding; nếu track3 chỉ sửa thông tin bản ghi thì giữ khóa gốc; nếu đổi track/frame/camera, đối chiếu ảnh thực tế đã mở trước khi tính lượt. Nếu sửa cuboid thực tế, ghi rõ lịch sử trước/sau và báo nhóm/coach, không dùng nhãn đã sửa thay thế bằng chứng audit gốc.
+
+- Đã ghi: P5 2 lượt, seq04 2/10, track5 1/3, track90 1/3; nhóm 2/30. P1: 0 lượt đã ghi, 6 bản ghi pending chưa xác minh khóa. Không suy diễn pending là sáu lượt mới.
+- Nếu cả sáu bản ghi đều là lượt T3 hợp lệ, khác khóa và không trùng lượt đã mở: P1 6/6 (quỹ phân bổ), seq01 6/10, nhóm 8/30, còn 22. Chưa xác định số lượt từng track P1 khi chưa nhận chi tiết. Không sử dụng thêm lượt dự phòng P1 trước khi đối chiếu.
+- Yêu cầu P1 gửi sáu dòng seq/frame/track_id/cam/reviewer/reason/finding và chỉ rõ lượt T1, lượt xem lại, các thay đổi track3, ảnh chung nhiều track, kết luận từng cờ nếu có. P3 kiểm giới hạn 3/track/sequence, 10/sequence, 30/nhóm trước khi cập nhật audit_log.csv. Pending không đồng nghĩa cờ sai/đúng; chỉ cập nhật precision khi có kết luận kiểm chứng.
+
 ## Việc cần hoàn thiện trước lock-d27
 
-- Đã tiếp nhận bàn giao P5 và ghi 2 dòng audit_log.csv. P1/P2/P4 tiếp tục gửi từng lượt mở ảnh thực tế cho P3 (tối đa 30 lượt nhóm, 10/sequence, 3/track trong sequence).
+- Đã tiếp nhận bàn giao P5 và ghi 2 dòng audit_log.csv. P1 đã bàn giao số liệu seq01 và báo 6 bản ghi pending nhưng chưa gửi chi tiết/ xác nhận trực quan đầy đủ; P1/P2/P4 tiếp tục gửi từng lượt mở ảnh thực tế cho P3 (tối đa 30 lượt nhóm, 10/sequence, 3/track trong sequence).
 - P2 đồng bộ checked/correct cho hai cờ sequence_04 và cập nhật các cờ còn lại sau khi có bằng chứng; P3 tiếp tục cập nhật precision và nhận xét ngưỡng.
 - P1 xác nhận ngưỡng chính thức, P2 chạy checkpoint flags và khóa theo quy trình. Không chạy hold-out trước tag lock-d27.
