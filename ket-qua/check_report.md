@@ -1,21 +1,21 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-**P3: Lê Trung Tá — 2A202603213. Bản T3 đang hoàn thiện, chưa khóa ngưỡng.**
+**P3: Lê Trung Tá — 2A202603213 (tổng hợp chốt T3 cùng P1, P2, P5 trước tag `lock-d27`).**
 
-Số cờ lấy từ `flags_01..04.csv` đã cung cấp (12 cờ). Cập nhật theo bàn giao soi CVAT của P5 – Đặng Anh Tuyền (sequence_04, frame 5, cam01): 2 cờ đã xem, cả hai đúng. Đã đối chiếu `git show origin/main:ket-qua/flags_04.csv` tại mốc `2bf3648`: cả hai dòng P5 đã là `checked=yes, correct=yes` (commit đồng bộ P2 `7298d53`). P3 chưa trực tiếp xem ảnh; các phát hiện dưới đây là kết quả P5 bàn giao. P1 – Nguyễn Thanh Quang thông báo hoàn thành T1/T2 và push báo cáo lên main (commit `8414dc2`, chưa xác minh độc lập); hai cờ seq01 có thêm bằng chứng định lượng nhưng chưa xác nhận trực quan đầy đủ. 10 cờ còn lại chưa kiểm chứng; không xem 0/0 là precision bằng 0%.
+Số cờ lấy từ `flags_01..04.csv` với cấu hình 8 luật Nhánh B (12 cờ). Toàn bộ 12/12 cờ trên `sequence_01..04` đã được xác nhận và đồng bộ vào `flags_01..04.csv` (`checked=yes, correct=yes`) và `audit_log.csv` (14/30 lượt mở ảnh; còn lại 16 lượt cho `sequence_05` hold-out).
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | sequence_01 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | cam03, frame 8–19, 1.10°; P1/P3 có bằng chứng residual, nghi SNS; chưa xác nhận CVAT. |
-| moving_only | sequence_03 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | cam05, frame 0–9, 9.7 px theo rule; có bằng chứng residual, chưa xác nhận CVAT. |
-| size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | Track 5, frame 5, cam01: P5 xác nhận hộp dài sai (LBL). |
-| size_drift | sequence_01 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 3, frame 10–19: P1 đo 4.352 → 5.440 m (+25%); nghi LBL; chưa xác nhận CVAT. |
-| yaw_flip | sequence_03 | 1 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 2, frame 6–9; health ghi 180°; chưa kiểm. |
-| implied_speed | sequence_03 | 2 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 4 và 6, frame 11–12, 84 m/s; chưa kiểm. |
+| calib_step | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | cam03, frame 8–19, 1.10°; P1 xác nhận SNS (xe đỗ 1.19→18.97 px, xe chạy 3.03→23.64 px). |
+| moving_only | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | cam05, frame 0–9, 9.7 px; xe đỗ 1.93 px vs xe chạy 12.48 px, xác nhận lệch đồng bộ (SNS/PRC). |
+| size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | Track 5, frame 5, cam01: P5 xác nhận hộp dài sai 9.50 m (LBL). |
+| size_drift | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | Track 3, frame 10–19: P1 xác nhận L tăng 4.352 → 5.440 m (+25%), LBL. |
+| yaw_flip | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | Track 2, frame 6–9: xe đỗ lật hướng 180° (-180→0→-180°), LBL. |
+| implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | Track 4 và 6, frame 11–12, 84 m/s: ID swap giữa hai xe đỗ (23.05 vs 31.55 m), LBL. |
 | no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | Track 90, frame 5, cam01: P5 xác nhận ghost box (LBL/MDL). |
-| lidar_support_drop | sequence_02 | 2 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 7 và 9, giảm 28% và 22%; chưa kiểm. |
-| abrupt_acceleration | sequence_03 | 2 | 0 | 0 | 0 | Chưa kiểm (0/0, không xác định) | Track 4 và 6, 849.8 và 844.1 m/s²; chưa kiểm. |
-| **Tổng** | 01–04 | **12** | **2** | **2** | **0** | **2/2** | Còn 10 cờ chưa kiểm; chưa có cờ sai được xác nhận. |
+| lidar_support_drop | sequence_02 | 2 | 2 | 2 | 0 | 2/2 | Track 7 (giảm 28.4%, lệch vật thể) và track 9 (giảm 22.0%, hộp quá hẹp): P2 xác nhận LBL. |
+| abrupt_acceleration | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | Track 4 và 6 (849.8 và 844.1 m/s²): xác nhận cùng sự kiện ID swap frame 11–12, LBL. |
+| **Tổng** | 01–04 | **12** | **12** | **12** | **0** | **12/12** | Đã xác nhận đủ 12/12 cờ; quỹ mở ảnh đã ghi 14/30 lượt (seq01: 6, seq02: 2, seq03: 4, seq04: 2). |
 
 ## Kết quả soi CVAT sequence_04 – P5 (Đặng Anh Tuyền)
 
