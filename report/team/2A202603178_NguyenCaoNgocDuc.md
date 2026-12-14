@@ -30,9 +30,9 @@ Mình chuẩn bị job CVAT cho `sequence_02` và đối chiếu qua API với d
 ## 3. Bằng chứng
 
 - [Bốn bảng `track_health_01–04.csv`](../../ket-qua/) và [mã hai luật Nhánh B](../../scripts/fusion_checks_l2.py) đã được bàn giao ở commit `23ea45a`.
-- [Cấu hình tám luật](../../ket-qua/thresholds.yaml) và bốn CSV cờ từ commit `4a49a42`. Chạy lại trên cấu hình P1 xác nhận cho kết quả khớp từng byte với bản CSV trước khi điền kết quả soi, lần lượt có 2, 2, 6 và 2 cờ. Theo [nhật ký của P3](../../ket-qua/audit_log.csv), mình đã điền `yes/yes` cho hai cờ P5 xác nhận ở `sequence_04` (track 5 và 90, frame 5, cam01). Mười cờ còn lại đang chờ xác minh.
+- [Cấu hình tám luật](../../ket-qua/thresholds.yaml) và bốn CSV cờ từ commit `4a49a42`. Chạy lại trên cấu hình P1 xác nhận cho kết quả khớp từng byte với bản CSV trước khi điền kết quả soi, lần lượt có 2, 2, 6 và 2 cờ. Mình đã điền `yes/yes` cho hai cờ P5 xác nhận ở `sequence_04` theo [nhật ký P3](../../ket-qua/audit_log.csv), và hai cờ `sequence_01` theo [bàn giao xác nhận của P1](2A202603083_NguyenThanhQuang.md) tại commit `4964d00`. Tám cờ ở `sequence_02–03` đang chờ xác minh.
 - AI hỗ trợ mã và số liệu. Mình kiểm tra bằng ca mô phỏng có đáp án cho hai luật, đối chiếu đầu ra luật cũ với bản gốc, rồi chạy CLI trên bốn sequence thực hành.
-- [Báo cáo T3 của P3](../../ket-qua/check_report.md) ghi nhận 2/2 cờ đúng trong số đã soi. Mốc T3 còn chờ kết quả kiểm chứng của 10 cờ ở `sequence_01–03`. Holdout `sequence_05` chờ tag `lock-d27` trên GitHub.
+- [Báo cáo T3 của P3](../../ket-qua/check_report.md) hiện ghi chính thức 2/2 cờ ở `sequence_04`. P3 cần tích hợp bàn giao `sequence_01` và đối chiếu sáu lượt P1 báo đã dùng với nhật ký. Số lượt không suy từ hai dòng cờ đã xác nhận. Holdout `sequence_05` chờ hoàn tất hồ sơ T3 và tag `lock-d27` trên GitHub.
 
 ## 4. Exit ticket
 
