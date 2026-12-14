@@ -13,14 +13,45 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
-
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+|   1 | Nguyễn Thanh Quang  | 2A202603083 | 26ai.quangnt@vinuni.edu.vn | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
+|   2 | Nguyễn Cao Ngọc Đức | 2A202603178 | 26ai.ducncn@vinuni.edu.vn  | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+|   3 | Lê Trung Tá         | 2A202603213 | 26ai.talt@vinuni.edu.vn    | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) |
+|   4 | Trần Thọ Lâm        | 2A202603025 | 26ai.lamtt@vinuni.edu.vn   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   5 | Đặng Anh Tuyền      | 2A202603039 | 26ai.tuyenda@vinuni.edu.vn | P5      | Điều phối (giữ giờ, 5 slide) |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+
+## Phân công công việc cụ thể
+
+- **P1 · Nguyễn Thanh Quang (`2A202603083`) — Trưởng guideline · CVAT `sequence_01`:**
+  - Nạp `sequence_01` lên CVAT local; mở frame 0 làm quen cho cả nhóm ghi nhận T1.
+  - Đọc phân bố `ket-qua/track_health_01..04.csv`, chốt 6 ngưỡng kèm `# lý do:` vào `ket-qua/thresholds.yaml` (giữ `calib_deg: 0.5`).
+  - Soi cờ CVAT cho `sequence_01`, báo kết quả cho P3 ghi log và P2 điền `flags_01.csv`; hỗ trợ P3 nhận xét ngưỡng/sequence sạch trong `check_report.md`.
+  - Viết báo cáo cá nhân `report/team/2A202603083_NguyenThanhQuang.md` (đủ 3 câu Exit ticket) và soát slide 1.
+
+- **P2 · Nguyễn Cao Ngọc Đức (`2A202603178`) — Người chạy lệnh · CVAT `sequence_02`:**
+  - Nạp `sequence_02` lên CVAT local; chạy `python -m labkit --health sequence_01..04` xuất `ket-qua/track_health_01..04.csv`.
+  - Chạy `scripts/fusion_checks_l2.py` ra `ket-qua/flags_01..04.csv`; soi cờ `sequence_02` và gom kết quả soi của cả nhóm điền cột `checked`/`correct`.
+  - Chạy `labkit --checkpoint` từng mốc; phút 80 commit, gắn và push tag `lock-d27`; chạy hold-out 1 lần ra `ket-qua/flags_holdout.csv`; phút 135 chạy `--checkpoint submit` và push bản cuối.
+  - Viết báo cáo cá nhân `report/team/2A202603178_NguyenCaoNgocDuc.md` (đủ 3 câu Exit ticket).
+
+- **P3 · Lê Trung Tá (`2A202603213`) — Trưởng nhật ký · CVAT `sequence_05`:**
+  - Là người duy nhất ghi `ket-qua/audit_log.csv` (đủ `track_id`, `reason`, `finding`; giữ quỹ tối đa 30 lượt toàn nhóm, tối đa 3 lượt/track, tối đa 10 lượt/sequence).
+  - Tổng hợp `ket-qua/check_report.md` (bảng precision dạng `đúng/đã xem`, độ lệch trung vị px xe đỗ vs xe chạy để tách calibration và đồng bộ).
+  - Nạp `sequence_05` lên CVAT local sau phút 80 nếu còn quỹ mở ảnh để kiểm chứng cờ hold-out.
+  - Viết báo cáo cá nhân `report/team/2A202603213_LeTrungTa.md` (đủ 3 câu Exit ticket) và soát slide 2–3.
+
+- **P4 · Trần Thọ Lâm (`2A202603025`) — Trưởng QC · CVAT `sequence_03`:**
+  - Nạp `sequence_03` lên CVAT local; hỗ trợ P1 rà soát phân bố `track_health_01..04.csv`.
+  - Soi cờ CVAT cho `sequence_03`, báo kết quả cho P3 ghi log và P2 điền `flags_03.csv`.
+  - Lập `ket-qua/qc6.csv` (camera × sequence, gán mã `LBL`/`MDL`/`SNS`/`PRC`) và viết `ket-qua/decision.md` (quyết định theo đơn vị nhỏ nhất, có điều kiện rõ cho mọi Hold/Rework); soát để mỗi nhận định có một con số.
+  - Viết báo cáo cá nhân `report/team/2A202603025_TranThoLam.md` (đủ 3 câu Exit ticket) và soát slide 5.
+
+- **P5 · Đặng Anh Tuyền (`2A202603039`) — Điều phối · CVAT `sequence_04`:**
+  - Tạo fork công khai đúng tên mẫu, mời cả nhóm làm collaborator, hoàn thiện `TEAM.md` và canh các mốc giờ (15′, 40′, 80′, 95′, 135′).
+  - Nạp `sequence_04` lên CVAT local; soi cờ CVAT cho `sequence_04`, báo kết quả cho P3 ghi log và P2 điền `flags_04.csv`.
+  - Tổng hợp `report/team/group_report.md` và làm 5 slide `ket-qua/present.pdf` (không dán ảnh dữ liệu); điều phối trình bày và chất vấn.
+  - Viết báo cáo cá nhân `report/team/2A202603039_DangAnhTuyen.md` (đủ 3 câu Exit ticket) và kiểm tra cả 5 thành viên nộp link fork lên LMS.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
