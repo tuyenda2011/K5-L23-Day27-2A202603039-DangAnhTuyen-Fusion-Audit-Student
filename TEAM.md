@@ -53,6 +53,28 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
   - Tổng hợp `report/team/group_report.md` và làm 5 slide `ket-qua/present.pdf` (không dán ảnh dữ liệu); điều phối trình bày và chất vấn.
   - Viết báo cáo cá nhân `report/team/2A202603039_DangAnhTuyen.md` (đủ 3 câu Exit ticket) và kiểm tra cả 5 thành viên nộp link fork lên LMS.
 
+## Tiến độ & yêu cầu từng giai đoạn (T1–T6)
+
+- **T1 (0–15′) · Ba nhân chứng:**
+  - Hoàn thiện `TEAM.md` (thông tin nhóm, đủ 5 MSSV, ghi nhận frame 0 `sequence_01`).
+  - Nạp `sequence_01..04` lên CVAT local (mỗi máy 1 sequence).
+  - Tự kiểm (`P2`): `python -m labkit --checkpoint team`.
+- **T2 (15–40′) · Sức khỏe track & chọn ngưỡng:**
+  - Nộp `ket-qua/track_health_01..04.csv` (`P2`) và `ket-qua/thresholds.yaml` đủ 6 ngưỡng kèm `# lý do:`, giữ `calib_deg: 0.5` (`P1`).
+  - Tự kiểm (`P2`): `python -m labkit --checkpoint thresholds`.
+- **T3 (40–80′) · Chạy kiểm tra, xác nhận cờ & KHÓA NGƯỠNG (mốc cứng phút 80):**
+  - Nộp `ket-qua/flags_01..04.csv` có cột `checked`/`correct` (`P2`), `ket-qua/audit_log.csv` tối đa 30 lượt mở ảnh đủ `track_id`/`reason`/`finding` (`P3`), `ket-qua/check_report.md` có bảng precision dạng `đúng/đã xem` và số px xe đỗ vs xe chạy (`P3`, `P1`).
+  - Tự kiểm (`P2`): `python -m labkit --checkpoint flags` → commit → gắn và push tag `lock-d27` **trước khi chạy `sequence_05`**.
+- **T4 (80–95′) · Sequence kiểm tra (`sequence_05`):**
+  - Chạy `fusion_checks_l2.py` đúng **1 lần** không sửa ngưỡng ra `ket-qua/flags_holdout.csv` (`P2`); nếu còn quỹ mở ảnh thì `P3` soi trên CVAT và ghi tiếp `audit_log.csv`.
+  - Tự kiểm (`P2`): `python -m labkit --checkpoint holdout`.
+- **T5 (95–135′) · Phiếu QC 6, quyết định & báo cáo (mốc cứng phút 135):**
+  - Nộp `ket-qua/qc6.csv`, `ket-qua/decision.md` (`P4`); `ket-qua/present.pdf` 5 slide không dán ảnh dữ liệu, `report/team/group_report.md` (`P5`); đủ 5 báo cáo cá nhân `report/team/MSSV_HoTen.md` kèm 3 câu Exit ticket (cả 5 thành viên).
+  - Tự kiểm (`P2`): `python -m labkit --checkpoint submit` trả về `0` → commit & push.
+- **T6 (135–180′) · Trình bày & nộp LMS:**
+  - Trình bày 5 slide (6′) + chất vấn (3′), mỗi kết luận gắn với 1 con số trong hồ sơ nhóm.
+  - Kiểm tra fork công khai bằng cửa sổ ẩn danh và **cả 5 thành viên tự nộp URL fork lên LMS** trước deadline `GMT+7`.
+
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
 - Xe đỗ track: ...
