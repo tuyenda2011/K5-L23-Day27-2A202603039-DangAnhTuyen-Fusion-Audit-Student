@@ -1,0 +1,3 @@
+seq,kind,cam,track_id,frame_from,frame_to,rule,value,checked,correct
+sequence_02,support,,7,18,19,lidar_support_drop,28% drop (348/486 pts),,
+sequence_02,support,,9,19,19,lidar_support_drop,22% drop (366/469 pts),,
