@@ -15,7 +15,15 @@ Mình chuẩn bị job CVAT cho `sequence_02` và đối chiếu qua API với d
 | `lidar_support_drop` | Giảm ít nhất 20% số điểm LiDAR trong cuboid so với trung vị ba frame liền trước. Ba lần giảm vượt ngưỡng đều thuộc `sequence_02`, khoảng 22–28%. Mức giảm lớn nhất ngoài `sequence_02` là 17,1%. |
 | `abrupt_acceleration` | Gia tốc ngang vượt 35 m/s² qua ba frame liên tiếp. Trong 726 bộ ba frame, 722 kết quả không quá 25,8 m/s². Bốn đỉnh trên 837 m/s² đều thuộc track 4 và 6 của `sequence_03`, frame 11–12. |
 
-- **Cờ cần xác minh trên CVAT.** Ở `sequence_02`, track 7 có cờ tại frame 18–19, với mức giảm lớn nhất từ mốc 486 xuống 348 điểm. Track 9 có cờ ở frame 19, từ mốc 469 xuống 366 điểm. Cả hai đang chờ đối chiếu cụm điểm với cuboid và ảnh camera để phân biệt che khuất với lỗi nhãn.
+- **Bàn giao `sequence_02`.** Mình đã tái lập hai cờ từ PCD bằng đúng bộ ngưỡng của nhóm. Mốc so sánh là trung vị số điểm trong ba frame liền trước.
+
+  | Track | Frame | Điểm LiDAR trong cuboid / mốc | Mức giảm | Residual trên cam01 / cam03 / cam05 (px) |
+  | --- | ---: | ---: | ---: | ---: |
+  | 7 | 18 | 348 / 486 | 28,4% | 4,03 / 3,87 / 3,45 |
+  | 7 | 19 | 362 / 474 | 23,6% | 3,13 / 3,29 / 2,35 |
+  | 9 | 19 | 366 / 469 | 22,0% | 1,63 / 0,88 / 1,21 |
+
+  Kích thước và yaw của hai cuboid giữ ổn định. Tốc độ từng bước ở các frame có cờ là 13,10–13,12 m/s cho track 7 và 11,25 m/s cho track 9. Phần đo xác nhận cả ba lần giảm vượt 20%, tương ứng hai cờ. Các residual dựa trên detection gần nhất. Cần đối chiếu hình chiếu, cụm điểm và khả năng che khuất trên CVAT trước khi kết luận nguyên nhân hoặc điền `checked`/`correct`. Ưu tiên frame 19 trên cam01 cho cả hai track, sau đó frame 18 cho track 7.
 - **Điều chỉnh cách khoanh vùng.** `sequence_02` có 0 cờ từ sáu luật nền. Khi bổ sung phép đo mức giảm LiDAR tương đối, hai track trở thành ứng viên cần soi dù số điểm trong hộp vẫn vượt xa ngưỡng thiếu điểm tuyệt đối.
 - **Phân biệt calibration và đồng bộ.** So xe đỗ và xe chạy trên cùng camera. Nếu cả hai nhóm cùng lệch sau cùng một mốc, kiểm calibration trước. Nếu xe đỗ khớp còn độ lệch tăng theo tốc độ của xe chạy, kiểm đồng bộ thời gian trước.
 
