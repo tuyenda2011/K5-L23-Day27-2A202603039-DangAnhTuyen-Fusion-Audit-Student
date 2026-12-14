@@ -13,4 +13,6 @@ moving_speed_ms: 1.0    # lý do: 25/41 track có median speed <=0.75 m/s, 16/41
 min_points: 10         # lý do: 8/808 cuboid-frame có 0 điểm; 800/808 còn lại có ít nhất 336 điểm sau bỏ sàn; giữ 10 để tách hai cụm, không khẳng định ghost bằng số điểm đơn thuần.
 match_gate_px: 120     # lý do: 1913 cặp được giữ có max residual=118.509 px; đây là cổng ghép nearest detection, làm mất các trường hợp >120 px; không tăng cổng khi chưa kiểm liên kết 2D-3D.
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]} # lý do: 40/41 track có l_mean 4.21..4.90 m, 1/41 dài 9.50 m; giữ miền vật lý theo lớp Car, chờ xác nhận trực quan.
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+support_drop_fraction: 0.20  # lý do: trên 01–04, ba lần giảm 22–28% ở seq02, các lần còn lại dưới 18%.
+max_acceleration_mps2: 35.0  # lý do: trên 01–04, các đỉnh còn lại dưới 26 m/s² và bốn đỉnh ở seq03 trên 830 m/s².
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, lidar_support_drop, abrupt_acceleration]
