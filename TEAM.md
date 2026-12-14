@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): DangAnhTuyen
+- Lớp / Level: L23
+- Nhánh thực hiện: B
+- Repo nhóm: `K5-L23-DAY27-DangAnhTuyen-FusionAudit`
 
 ## Thành viên
 
@@ -31,13 +31,13 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 - **P2 · Nguyễn Cao Ngọc Đức (`2A202603178`) — Người chạy lệnh · CVAT `sequence_02`:**
   - Nạp `sequence_02` lên CVAT local; chạy `python -m labkit --health sequence_01..04` xuất `ket-qua/track_health_01..04.csv`.
-  - Chạy `scripts/fusion_checks_l2.py` ra `ket-qua/flags_01..04.csv`; soi cờ `sequence_02` và gom kết quả soi của cả nhóm điền cột `checked`/`correct`.
+  - Viết thêm 2 luật mới trong `scripts/fusion_checks_l2.py` theo `rule_template()` (Nhánh B) trước khi khóa tag `lock-d27`; chạy `scripts/fusion_checks_l2.py` ra `ket-qua/flags_01..04.csv`; soi cờ `sequence_02` và gom kết quả soi của cả nhóm điền cột `checked`/`correct`.
   - Chạy `labkit --checkpoint` từng mốc; phút 80 commit, gắn và push tag `lock-d27`; chạy hold-out 1 lần ra `ket-qua/flags_holdout.csv`; phút 135 chạy `--checkpoint submit` và push bản cuối.
   - Viết báo cáo cá nhân `report/team/2A202603178_NguyenCaoNgocDuc.md` (đủ 3 câu Exit ticket).
 
 - **P3 · Lê Trung Tá (`2A202603213`) — Trưởng nhật ký · CVAT `sequence_05`:**
   - Là người duy nhất ghi `ket-qua/audit_log.csv` (đủ `track_id`, `reason`, `finding`; giữ quỹ tối đa 30 lượt toàn nhóm, tối đa 3 lượt/track, tối đa 10 lượt/sequence).
-  - Tổng hợp `ket-qua/check_report.md` (bảng precision dạng `đúng/đã xem`, độ lệch trung vị px xe đỗ vs xe chạy để tách calibration và đồng bộ).
+  - Tổng hợp `ket-qua/check_report.md` (bảng precision dạng `đúng/đã xem`, bảng độ lệch trung vị px xe đỗ / xe chạy theo từng camera cho Nhánh B để tách calibration và đồng bộ).
   - Nạp `sequence_05` lên CVAT local sau phút 80 nếu còn quỹ mở ảnh để kiểm chứng cờ hold-out.
   - Viết báo cáo cá nhân `report/team/2A202603213_LeTrungTa.md` (đủ 3 câu Exit ticket) và soát slide 2–3.
 
