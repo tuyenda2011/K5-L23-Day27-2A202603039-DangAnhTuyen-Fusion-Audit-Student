@@ -1,4 +1,4 @@
-# Báo cáo cá nhân — DangAnhTuyen-2A202603039
+Kiê# Báo cáo cá nhân — DangAnhTuyen-2A202603039
 
 ## 1. Thông tin thành viên
 
@@ -9,10 +9,10 @@
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-- Ngưỡng đã đề xuất và con số làm căn cứ: *(bổ sung sau T2 từ `ket-qua/thresholds.yaml` và `track_health_01..04.csv`)*
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): *(bổ sung sau T3 khi soi `sequence_04`)*
-- Một lần đổi ý khi thấy số liệu mới: *(bổ sung sau T3–T5)*
-- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: So sánh độ lệch hình chiếu (px) giữa nhóm xe đỗ và xe chạy — nếu cả xe đỗ lẫn xe chạy lệch gần như nhau theo bước nhảy từ một frame là lỗi calibration (`calib_step`); nếu xe đỗ khớp còn xe chạy lệch tăng theo vận tốc là lỗi đồng bộ thời gian (`moving_only`).
+- Ngưỡng đã đề xuất và con số làm căn cứ: Tham gia rà soát và chốt cấu hình 8 luật Nhánh B trong `ket-qua/thresholds.yaml`, đặc biệt miền kích thước xe con `car_size_range.l: [3.0, 6.0]` m (40/41 track có `l_mean` trong `4.21–4.90 m`, riêng `track 5 seq04` dài `9.50 m`) và `min_points: 10`, `no_support_frames: 3` (8/808 hộp-frame có `0` điểm sau bỏ sàn ở `seq04 track 90`, 800/808 còn lại `>= 336` điểm).
+- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): `sequence_04 / frame 5 / track 5 / cam01` (`size_plausible`, `l=9.50 m`) — **cờ đúng (`LBL`)** vì cụm điểm LiDAR thân xe chỉ tập trung trong `[-2.85, +2.85] m`, hai đầu hộp rỗng và hình chiếu rộng `155.5 px` so với xe thật `107.7 px` (thừa `47.8 px`); đồng thời xác nhận `track 90` (`no_support`, frame 4–11) là **cờ đúng (`LBL`/`MDL`, ghost box)** vì không có xe thật trên ảnh `cam01` và không có detection 2D gần trong bán kính `158.9 px`.
+- Một lần đổi ý khi thấy số liệu mới: Ban đầu nhìn `sequence_02` có 0 cờ từ 6 luật nền và độ lệch chiếu 3 camera chỉ `1.60–3.06 px` nên dự định Release toàn bộ `sequence_02`; sau khi `P2` chạy thêm luật Nhánh B `lidar_support_drop` (`28.4%` ở `track 7` và `22.0%` ở `track 9`) và xác nhận lỗi vị trí/bề rộng cuboid trên CVAT, nhóm chuyển sang **Rework** đúng 2 track này (`LBL`) và giữ **Release** các camera/track còn lại.
+- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: So sánh độ lệch hình chiếu (px) giữa nhóm xe đỗ và xe chạy — nếu cả xe đỗ lẫn xe chạy lệch gần như nhau theo bước nhảy từ một frame là lỗi calibration (`calib_step`, ví dụ `seq01/cam03` frame 8–19: xe đỗ `1.37 -> 18.71 px`, xe chạy `2.89 -> 20.53 px`; `seq05/cam01` frame 12–19: `2.31 -> 13.40 px` và `2.08 -> 12.41 px`); nếu xe đỗ khớp còn xe chạy lệch tăng theo vận tốc là lỗi đồng bộ thời gian (`moving_only`, ví dụ `seq03/cam05` frame 0–9: xe đỗ `1.93 px` vs xe chạy `12.48 px`).
 
 ## 3. Bằng chứng
 
