@@ -23,6 +23,7 @@ DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120,
+    "support_drop_fraction": 0.20, "max_acceleration_mps2": 35.0,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -185,20 +186,31 @@ def implied_speed(ctx):
     return out
 
 
+def lidar_support_counts(ctx):
+    """Count non-road points inside every cuboid, shared by the support rules."""
+    if "lidar_support_counts" in ctx:
+        return ctx["lidar_support_counts"]
+    clouds = {}
+    counts = {}
+    for tid, rows in ctx["tracks"].items():
+        counts[tid] = {}
+        for row in rows:
+            frame = row["frame"]
+            if frame not in clouds:
+                clouds[frame] = read_pcd_xyz(ctx["dir"] / f"lidar/{frame:06d}.pcd")
+            cloud = clouds[frame]
+            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]  # ignore road points
+            counts[tid][frame] = points_in_box(above_floor, row)
+    ctx["lidar_support_counts"] = counts
+    return counts
+
+
 @rule("no_support")
 def no_support(ctx):
     """Cuboid with almost no LiDAR points inside for several consecutive frames."""
     th, out = ctx["th"], []
-    clouds = {}
-    for tid, rows in ctx["tracks"].items():
-        bad = []
-        for row in rows:
-            if row["frame"] not in clouds:
-                clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
-            cloud = clouds[row["frame"]]
-            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]  # ignore road points
-            if points_in_box(above_floor, row) < th["min_points"]:
-                bad.append(row["frame"])
+    for tid, counts in lidar_support_counts(ctx).items():
+        bad = [frame for frame, count in counts.items() if count < th["min_points"]]
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
     return out
@@ -217,6 +229,52 @@ def rule_template(ctx):
         bad = [r["frame"] for r in rows if (r["z"] - r["h"] / 2) - (-1.8) > 0.3]
         for start, end in runs(bad):
             out.append(flag(ctx, "label", "floating", "bottom > 0.3 m above ground", "", tid, start, end))
+    return out
+
+
+@rule("lidar_support_drop")
+def lidar_support_drop(ctx):
+    """Flag sudden point loss relative to the median of the three preceding frames."""
+    th, out = ctx["th"], []
+    for tid, counts in lidar_support_counts(ctx).items():
+        drops = {}
+        for frame, count in counts.items():
+            previous_frames = range(frame - 3, frame)
+            if not all(previous in counts for previous in previous_frames):
+                continue
+            baseline = float(np.median([counts[previous] for previous in previous_frames]))
+            if baseline < max(1, 2 * th["min_points"]):
+                continue
+            fraction = (baseline - count) / baseline
+            if fraction >= th["support_drop_fraction"]:
+                drops[frame] = (fraction, count, baseline)
+        for start, end in runs(drops):
+            fraction, count, baseline = max(drops[frame] for frame in range(start, end + 1))
+            out.append(flag(ctx, "support", "lidar_support_drop", f"{fraction:.0%} drop ({count}/{baseline:.0f} pts)",
+                            "", tid, start, end))
+    return out
+
+
+@rule("abrupt_acceleration")
+def abrupt_acceleration(ctx):
+    """Flag large changes in planar velocity across three consecutive frames."""
+    th, out = ctx["th"], []
+    for tid, rows in ctx["tracks"].items():
+        spikes = {}
+        for prev, cur, nxt in zip(rows, rows[1:], rows[2:]):
+            if cur["frame"] != prev["frame"] + 1 or nxt["frame"] != cur["frame"] + 1:
+                continue
+            dt_before, dt_after = cur["t"] - prev["t"], nxt["t"] - cur["t"]
+            if dt_before <= 0 or dt_after <= 0:
+                continue
+            delta_vx = (nxt["x"] - cur["x"]) / dt_after - (cur["x"] - prev["x"]) / dt_before
+            delta_vy = (nxt["y"] - cur["y"]) / dt_after - (cur["y"] - prev["y"]) / dt_before
+            acceleration = math.hypot(delta_vx, delta_vy) / ((dt_before + dt_after) / 2)
+            if acceleration > th["max_acceleration_mps2"]:
+                spikes[cur["frame"]] = acceleration
+        for start, end in runs(spikes):
+            peak = max(spikes[frame] for frame in range(start, end + 1))
+            out.append(flag(ctx, "label", "abrupt_acceleration", f"{peak:.1f} m/s^2", "", tid, start, end))
     return out
 
 
